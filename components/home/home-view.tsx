@@ -108,7 +108,7 @@ function ListCard({ id, title, count, detail, empty, children }: ListCardProps) 
   );
 }
 
-const ROW_CLASS = "flex min-h-11 flex-wrap items-start justify-between gap-x-4 gap-y-1 px-5 py-3.5 transition-colors duration-150 hover:bg-tint-faint";
+const ROW_CLASS = "@container flex min-h-11 flex-wrap items-start justify-between gap-x-4 gap-y-1 px-5 py-3.5 transition-colors duration-150 hover:bg-tint-faint";
 
 function AttentionRow({ deal, today, showOwner }: { deal: DealCard; today: string; showOwner: boolean }) {
   return (
@@ -122,17 +122,17 @@ function AttentionRow({ deal, today, showOwner }: { deal: DealCard; today: strin
         {deal.nextStep && <span className="mt-1 block text-[14px]">{deal.nextStep.text}</span>}
         {showOwner && <span className="mt-1 block text-[13px] text-muted-foreground">Owner: {fullName(deal.owner)}</span>}
       </span>
-      <span className="sm:text-right">
+      <span className="@lg:text-right">
         {deal.nextStep ? (
-          <span className="flex items-center gap-1 text-[13px] font-semibold text-destructive sm:justify-end">
+          <span className="flex items-center gap-1 text-[13px] font-semibold text-destructive @lg:justify-end">
             <CalendarClock className="size-4 shrink-0" aria-hidden /> {dueLabel(deal.nextStep.due, today)}
           </span>
         ) : (
-          <span className="flex items-center gap-1 text-[13px] font-semibold text-warning sm:justify-end">
+          <span className="flex items-center gap-1 text-[13px] font-semibold text-warning @lg:justify-end">
             <CircleDashed className="size-4 shrink-0" aria-hidden /> No Next step
           </span>
         )}
-        <span className="mt-1 flex items-center gap-1.5 text-[13px] text-muted-foreground sm:justify-end">
+        <span className="mt-1 flex items-center gap-1.5 text-[13px] text-muted-foreground @lg:justify-end">
           <StageDot stage={deal.stage} /> {deal.stage}, {usd(deal.monthlyValue)} a month
         </span>
       </span>
@@ -150,8 +150,8 @@ function RetainerRow({ retainer, showOwner }: { retainer: Retainer; showOwner: b
         </span>
         {showOwner && <span className="mt-1 block text-[13px] text-muted-foreground">Owner: {fullName(retainer.owner)}</span>}
       </span>
-      <span className="sm:text-right">
-        <span className="flex flex-wrap items-center gap-2 sm:justify-end">
+      <span className="@lg:text-right">
+        <span className="flex flex-wrap items-center gap-2 @lg:justify-end">
           <span className="font-mono text-[12px] tabular-nums">{longDay(retainer.endDate)}</span>
           <RetainerStateChip state={retainer.state} />
         </span>

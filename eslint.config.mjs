@@ -15,6 +15,10 @@ const eslintConfig = defineConfig([
     // Leftovers from the prototype branch, and generated files.
     "prototype/**",
     "lib/database.types.ts",
+    // The design-taste kit's runtime for the landing page, copied in as it is (MIT, see its LICENSE.txt).
+    "public/assets/**",
+    // The design-taste kit's local working files (its Chrome profile, gate state).
+    ".taste-skill/**",
   ]),
 ]);
 

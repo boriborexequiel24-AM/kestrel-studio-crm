@@ -283,6 +283,12 @@ workflow demo.
   top bar stays** (decided 2026-12-04). At 1440 a sidebar squeezed the Owner x Stage grid's cards.
 - **The Sandbox line moves to the sidebar from `wide` up** (decided 2026-12-04). It repeated under every
   title; below `wide` it stays under the title.
+- **The landing page is static HTML from the design-taste kit, served by `app/route.ts`** (decided
+  2026-12-04, replaces the three-point landing). `app/landing.html` is the page; the kit's runtime is
+  copied into `public/assets/`, the app screenshots it shows are in `public/landing/`. React would
+  fight the kit's scripts during hydration, so the route reads the file and swaps only the line under
+  the hero's button (and the button words for a live Sandbox). Its button is "Try the demo", a form
+  POST to `app/demo/open/route.ts`, which opens the Sandbox and lands on Home.
 
 ## Open questions
 - A proper logo mark (the prototype's is a placeholder).
@@ -309,8 +315,9 @@ workflow demo.
 - Next.js 16 differs from older versions: read `AGENTS.md` and `node_modules/next/dist/docs/`.
 
 ## Structure
-- `app/` : routes. `page.tsx` is the landing page; `(app)/` holds the signed-in screens and the
-  app frame layout; `actions.ts` has "Open the demo".
+- `app/` : routes. `route.ts` serves the landing page (`app/landing.html`), `demo/open/route.ts`
+  opens a Sandbox; `(app)/` holds the signed-in screens and the app frame layout; `actions.ts` has
+  Start over.
 - `components/app/` : app frame (top bar, nav, logo, page header). `components/ui/` : shadcn.
 - `lib/crm/` : the CRM module, the one seam for data (`index.ts`), and `server.ts` to get it in
   a request (`getCrm`, `requireLiveSandbox`).

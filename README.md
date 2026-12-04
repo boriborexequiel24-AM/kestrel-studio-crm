@@ -28,7 +28,7 @@ The CRM of a fictional 12-person marketing agency, with AI built in. It follows 
 In the demo's first real calls, a question cost about $0.003 on average, and a summary or a draft $0.001 or less.
 
 ## How it works
-- **Real sign-in, no form.** "Open the demo" creates a Supabase anonymous user and fills a private Sandbox with sample data. Row-level security keeps each visitor to their own rows, even against direct API calls. See [ADR 0001](docs/adr/0001-sandboxes-via-anonymous-auth-and-rls.md).
+- **Real sign-in, no form.** "Try the demo" creates a Supabase anonymous user and fills a private Sandbox with sample data. Row-level security keeps each visitor to their own rows, even against direct API calls. See [ADR 0001](docs/adr/0001-sandboxes-via-anonymous-auth-and-rls.md).
 - **The rules live in the database.** Winning a Deal is one function that accepts the Proposal and starts or extends the Retainer together. Triggers stop anyone setting Won, or adding a Retainer, any other way.
 - **One module for all data.** Every screen goes through [`lib/crm`](lib/crm), which is also what the tests call.
 - **Dates follow the visitor.** Sample dates move to the day you open the demo, and "overdue" goes by your own calendar.
