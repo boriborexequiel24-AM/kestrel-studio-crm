@@ -13,7 +13,7 @@ export function ClosedTable({ deals, choice, openDealId }: { deals: DealCard[]; 
         <caption className="border-b border-border px-4 py-3 text-left text-[13px] font-semibold text-muted-foreground">
           {count("Won")} Won and {count("Lost")} Lost {deals.length === 1 ? "Deal" : "Deals"}, the latest first
         </caption>
-        <thead className="text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">
+        <thead className="font-mono text-[11px] tracking-[0.06em] text-muted-foreground uppercase">
           <tr className="border-b border-border">
             <th scope="col" className="px-4 py-2.5 font-semibold">Company</th>
             <th scope="col" className="px-4 py-2.5 font-semibold">Deal</th>
@@ -42,7 +42,7 @@ export function ClosedTable({ deals, choice, openDealId }: { deals: DealCard[]; 
                     href={`/deals/${deal.id}${choiceQuery(choice)}`}
                     scroll={false}
                     aria-current={selected ? "true" : undefined}
-                    className="text-primary after:absolute after:inset-0 hover:underline"
+                    className="record-name after:absolute after:inset-0"
                   >
                     {deal.kind === "Renewal" && "Renewal · "}
                     {deal.title}

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, use, useCallback, useMemo, useState, type ReactNode } from "react";
-import { Search } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import type { Answer } from "@/lib/crm";
 
 /** One question and, once there is one, its answer or why there isn't. */
@@ -39,7 +39,7 @@ export function AskProvider({ children }: { children: ReactNode }) {
 }
 
 /** "Ask the pipeline", in the top bar and on a Deal, which covers the top bar. */
-export function AskButton({ labelClassName = "" }: { labelClassName?: string }) {
+export function AskButton({ labelClassName = "", wide = false }: { labelClassName?: string; wide?: boolean }) {
   const { open, opener } = useAsk();
   return (
     <button
@@ -47,9 +47,11 @@ export function AskButton({ labelClassName = "" }: { labelClassName?: string }) 
       aria-haspopup="dialog"
       aria-expanded={opener !== null}
       onClick={(event) => open(event.currentTarget)}
-      className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-border px-3 text-[14px] font-semibold transition-colors duration-150 hover:border-primary hover:text-primary"
+      className={`press flex h-11 min-w-11 items-center gap-2 rounded-lg border border-border bg-card px-3 text-[14px] font-semibold hover:border-primary/60 hover:bg-tint-faint ${
+        wide ? "w-full justify-start" : "justify-center"
+      }`}
     >
-      <Search className="size-4" aria-hidden />
+      <Sparkles className="size-4 text-primary" aria-hidden />
       <span className={labelClassName}>Ask the pipeline</span>
     </button>
   );

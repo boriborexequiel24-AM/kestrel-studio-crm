@@ -92,7 +92,7 @@ export function AskPanel({ sandboxId, actions }: { sandboxId: string; actions: A
         }}
       >
         <SheetHeader className="shrink-0 border-b border-border bg-card p-5 pr-14">
-          <SheetTitle className="flex items-center gap-2 text-[22px] leading-tight font-bold">
+          <SheetTitle className="flex items-center gap-2 text-[22px] leading-tight font-semibold">
             <Sparkles className="size-4 shrink-0 text-primary" aria-hidden /> Ask the pipeline
           </SheetTitle>
           <SheetDescription className="text-[14px]">

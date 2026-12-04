@@ -82,7 +82,7 @@ async function CompaniesSection({ searchParams }: { searchParams: SearchParams }
             <option value="Prospect">Prospects</option>
           </select>
         </div>
-        <Button type="submit" className="h-11 rounded-lg px-5 font-semibold hover:bg-primary-hover">Filter</Button>
+        <Button type="submit" className="press h-11 rounded-lg px-5 font-semibold hover:bg-primary-hover">Filter</Button>
         {filtering && (
           <Link href="/companies" className="flex h-11 items-center rounded-lg px-3 text-[14px] font-semibold text-primary hover:underline">
             Clear filters
@@ -92,11 +92,11 @@ async function CompaniesSection({ searchParams }: { searchParams: SearchParams }
 
       <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-card">
         <table className="w-full min-w-[680px] text-left text-[14px]">
-          <caption className="border-b border-border px-4 py-3 text-left text-[13px] font-semibold text-muted-foreground">
+          <caption className="border-b border-border px-4 py-3 text-left text-[13px] font-medium text-muted-foreground">
             {shown.length} {shown.length === 1 ? "Company" : "Companies"}
             {filtering ? " match your filters" : " in your Sandbox"}
           </caption>
-          <thead className="text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">
+          <thead className="font-mono text-[11px] tracking-[0.06em] text-muted-foreground uppercase">
             <tr className="border-b border-border">
               <th scope="col" className="px-4 py-2.5 font-semibold">Company</th>
               <th scope="col" className="px-4 py-2.5 font-semibold">Status</th>
@@ -109,8 +109,8 @@ async function CompaniesSection({ searchParams }: { searchParams: SearchParams }
             {shown.map((company) => (
               <tr key={company.id} className="border-b border-border transition-colors duration-150 last:border-0 hover:bg-tint-faint">
                 <th scope="row" className="px-4 py-2 font-normal">
-                  <Link href={`/companies/${company.id}`} className="block min-h-11 rounded-md py-1 hover:text-primary">
-                    <span className="block font-semibold text-primary">{company.name}</span>
+                  <Link href={`/companies/${company.id}`} className="block min-h-11 rounded-md py-1">
+                    <span className="record-name block">{company.name}</span>
                     <span className="block text-[13px] text-muted-foreground">{company.industry}</span>
                   </Link>
                 </th>
@@ -118,13 +118,13 @@ async function CompaniesSection({ searchParams }: { searchParams: SearchParams }
                 <td className="px-4 py-2">{company.city}</td>
                 <td className="px-4 py-2">
                   <span className="flex items-center gap-2">
-                    <span className="grid size-7 place-items-center rounded-full bg-muted text-[12px] font-bold" aria-hidden>
+                    <span className="grid size-7 place-items-center rounded-full bg-muted text-[11px] font-semibold" aria-hidden>
                       {company.owner.initials}
                     </span>
                     {fullName(company.owner)}
                   </span>
                 </td>
-                <td className="px-4 py-2 text-muted-foreground">
+                <td className="px-4 py-2 font-mono text-[12px] text-muted-foreground">
                   <RelativeTime iso={company.addedAt.toISOString()} />
                 </td>
               </tr>

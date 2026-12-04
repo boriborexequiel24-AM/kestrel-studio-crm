@@ -52,7 +52,7 @@ async function CompanyView({ params }: { params: Promise<{ id: string }> }) {
       <div className="mt-1 flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-[28px] font-bold tracking-tight">{company.name}</h1>
+            <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em]">{company.name}</h1>
             <StatusChip status={company.status} />
           </div>
           <p className="mt-1 text-muted-foreground">
@@ -60,7 +60,9 @@ async function CompanyView({ params }: { params: Promise<{ id: string }> }) {
             {(company.industry || company.city) && ". "}
             Owner: <span className="font-semibold text-foreground">{fullName(company.owner)}</span>
           </p>
-          <SandboxLine />
+          <div className="wide:hidden">
+            <SandboxLine />
+          </div>
         </div>
         <div className="flex gap-2">
           <EditCompanyButton
@@ -97,7 +99,7 @@ function Timeline({ company }: { company: CompanyDetail }) {
   return (
     <section aria-labelledby="activity-heading" className="rounded-xl border border-border bg-card">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3">
-        <h2 id="activity-heading" className="text-[16px] font-bold">
+        <h2 id="activity-heading" className="text-[16px] font-semibold">
           Activity <span className="font-semibold text-muted-foreground">({company.activities.length})</span>
         </h2>
         <LogActivityButton companyId={company.id} contacts={contacts} />
@@ -124,7 +126,7 @@ function Timeline({ company }: { company: CompanyDetail }) {
                         {" about "}
                         <Link
                           href={`/deals/${activity.deal.id}`}
-                          className="relative inline-block font-semibold text-primary after:absolute after:inset-x-0 after:-top-6 after:-bottom-1 hover:underline"
+                          className="record-name relative inline-block after:absolute after:inset-x-0 after:-top-6 after:-bottom-1"
                         >
                           {activity.deal.title}
                         </Link>
@@ -160,7 +162,7 @@ function Contacts({ company }: { company: CompanyDetail }) {
   return (
     <section aria-labelledby="contacts-heading" className="rounded-xl border border-border bg-card">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3">
-        <h2 id="contacts-heading" className="text-[16px] font-bold">
+        <h2 id="contacts-heading" className="text-[16px] font-semibold">
           Contacts <span className="font-semibold text-muted-foreground">({company.contacts.length})</span>
         </h2>
         <AddContactButton companyId={company.id} companyName={company.name} />
@@ -189,7 +191,7 @@ function Contacts({ company }: { company: CompanyDetail }) {
 function Retainers({ company, owners }: { company: CompanyDetail; owners: OwnerOption[] }) {
   return (
     <section aria-labelledby="retainers-heading" className="rounded-xl border border-border bg-card">
-      <h2 id="retainers-heading" className="border-b border-border px-5 py-3 text-[16px] font-bold">
+      <h2 id="retainers-heading" className="border-b border-border px-5 py-3 text-[16px] font-semibold">
         Retainers <span className="font-semibold text-muted-foreground">({company.retainers.length})</span>
       </h2>
       {company.retainers.length === 0 ? (
@@ -223,7 +225,7 @@ function Retainers({ company, owners }: { company: CompanyDetail; owners: OwnerO
 function Deals({ company }: { company: CompanyDetail }) {
   return (
     <section aria-labelledby="deals-heading" className="rounded-xl border border-border bg-card">
-      <h2 id="deals-heading" className="border-b border-border px-5 py-3 text-[16px] font-bold">
+      <h2 id="deals-heading" className="border-b border-border px-5 py-3 text-[16px] font-semibold">
         Deals <span className="font-semibold text-muted-foreground">({company.deals.length})</span>
       </h2>
       {company.deals.length === 0 ? (
@@ -237,7 +239,7 @@ function Deals({ company }: { company: CompanyDetail }) {
                 className="flex min-h-11 items-start justify-between gap-3 px-5 py-3 transition-colors duration-150 hover:bg-tint-faint"
               >
                 <span className="min-w-0">
-                  <span className="block font-semibold text-primary">{deal.title}</span>
+                  <span className="record-name block">{deal.title}</span>
                   <span className="mt-0.5 flex items-center gap-1.5 text-[13px] text-muted-foreground">
                     <StageDot stage={deal.stage} /> {deal.stage}
                     {deal.lostReason && `: ${deal.lostReason}`}

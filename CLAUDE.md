@@ -274,6 +274,15 @@ workflow demo.
   no limit: told to give some, it answered "why are we losing Deals?" for last month only.
 - **A linked record's name is shown once** (decided 2026-11-24). The real model also writes it beside
   the link.
+- **Look: "Ink and teal"** (decided 2026-12-04, replaces Variant H "Sales desk"). Warm off-white paper,
+  near-black ink, one deep teal accent, amber only for things running out; Geist with Geist Mono for
+  labels and figures. A blue link on every name read as noise; record names are now ink, teal on hover.
+- **Stage colors are one ramp from stone to deep teal** (decided 2026-12-04). They read in Stage order;
+  the name is always beside the color.
+- **From 1536px (`wide`) the nav is a left sidebar with Ask, the Sandbox line and Maya; below that the
+  top bar stays** (decided 2026-12-04). At 1440 a sidebar squeezed the Owner x Stage grid's cards.
+- **The Sandbox line moves to the sidebar from `wide` up** (decided 2026-12-04). It repeated under every
+  title; below `wide` it stays under the title.
 
 ## Open questions
 - A proper logo mark (the prototype's is a placeholder).

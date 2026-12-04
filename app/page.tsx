@@ -27,7 +27,7 @@ export default function LandingPage({ searchParams }: PageProps<"/">) {
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-12 md:py-20">
       <div className="flex-1">
         <LogoMark className="size-12" />
-        <h1 className="mt-6 text-[36px] leading-tight font-bold tracking-tight md:text-[44px]">Kestrel Studio CRM</h1>
+        <h1 className="mt-6 text-[36px] leading-tight font-semibold tracking-tight md:text-[44px]">Kestrel Studio CRM</h1>
         <p className="mt-3 max-w-2xl text-[18px] text-muted-foreground">
           The internal CRM of a 12-person brand and performance agency, with AI built in. Click around as Maya, the
           Account Director.
@@ -37,7 +37,7 @@ export default function LandingPage({ searchParams }: PageProps<"/">) {
           {POINTS.map(({ icon: Icon, title, text }) => (
             <li key={title} className="rounded-xl border border-border bg-card p-5">
               <Icon className="size-5 text-primary" aria-hidden />
-              <h2 className="mt-3 text-[15px] font-bold">{title}</h2>
+              <h2 className="mt-3 text-[15px] font-semibold">{title}</h2>
               <p className="mt-1 text-muted-foreground">{text}</p>
             </li>
           ))}

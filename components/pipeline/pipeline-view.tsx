@@ -71,7 +71,7 @@ async function PipelineControls({ searchParams, openDealId }: { searchParams: Se
   const href = (change: Partial<PipelineChoice>) =>
     `${openDealId ? `/deals/${openDealId}` : "/pipeline"}${choiceQuery({ ...choice, ...change })}`;
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
       <LinkSwitch
         label="Open or Closed Deals"
         options={[
@@ -124,14 +124,16 @@ function Grid({ board, today, choice, openDealId }: { board: PipelineBoard; toda
           <caption className="sr-only">Open Deals by Owner and Stage</caption>
           <thead>
             <tr className="border-b border-border">
-              <th scope="col" className="w-48 px-4 py-3 text-[13px] font-semibold text-muted-foreground">
+              <th scope="col" className="eyebrow w-44 px-4 py-3 align-bottom">
                 Owner
               </th>
               {board.stages.map((column) => (
                 <th key={column.stage} scope="col" className="border-l border-border px-3 py-3 align-top">
-                  <div className="h-1 rounded-full" style={{ background: STAGE_COLOR[column.stage] }} aria-hidden />
-                  <div className="mt-2 text-[14px] font-bold">{column.stage}</div>
-                  <div className="text-[12px] font-medium text-muted-foreground tabular-nums">
+                  <div className="flex items-center gap-2 text-[14px] font-semibold">
+                    <span className="size-2 shrink-0 rounded-full" style={{ background: STAGE_COLOR[column.stage] }} aria-hidden />
+                    {column.stage}
+                  </div>
+                  <div className="mt-0.5 pl-4 font-mono text-[11px] text-muted-foreground tabular-nums">
                     {column.count} {column.count === 1 ? "Deal" : "Deals"}, {usd(column.monthlyValue)}
                   </div>
                 </th>
@@ -144,17 +146,17 @@ function Grid({ board, today, choice, openDealId }: { board: PipelineBoard; toda
                 <th scope="row" className="px-4 py-3 align-top">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className={`grid size-8 shrink-0 place-items-center rounded-full text-[12px] font-bold ${
-                        owner.isPersona ? "bg-primary text-primary-foreground" : "bg-muted"
+                      className={`grid size-8 shrink-0 place-items-center rounded-full text-[12px] font-semibold ${
+                        owner.isPersona ? "bg-persona text-white" : "bg-muted"
                       }`}
                       aria-hidden
                     >
                       {owner.initials}
                     </span>
-                    <span className="text-[14px] leading-tight font-semibold">
+                    <span className="text-[14px] leading-tight font-medium">
                       {fullName(owner)}
-                      {owner.isPersona && <span className="ml-1.5 rounded-md bg-tint px-1.5 py-0.5 text-[12px] text-primary">You</span>}
-                      <span className="block text-[12px] font-medium text-muted-foreground tabular-nums">{usd(monthlyValue)} a month</span>
+                      {owner.isPersona && <span className="ml-1.5 rounded bg-tint px-1.5 py-0.5 font-mono text-[10px] tracking-wide text-primary uppercase">You</span>}
+                      <span className="mt-0.5 block font-mono text-[11px] text-muted-foreground tabular-nums">{usd(monthlyValue)} a month</span>
                     </span>
                   </div>
                 </th>
@@ -187,39 +189,40 @@ function KpiStrip({ board }: { board: PipelineBoard }) {
   const { openMonthlyValue, openDeals, proposalsOut, wonThisMonth, overdueNextSteps } = board.kpis;
   const deals = (count: number) => (count === 1 ? "Deal" : "Deals");
   return (
-    <dl className="mt-5 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 xl:grid-cols-4">
-      <Kpi label="Open pipeline" value={usd(openMonthlyValue)} detail={`${openDeals} open ${deals(openDeals)}, a month`} bar="bg-primary" />
+    <dl className="mt-5 grid grid-cols-2 overflow-hidden rounded-xl border border-border bg-card xl:grid-cols-4">
+      <Kpi label="Open pipeline" value={usd(openMonthlyValue)} detail={`${openDeals} open ${deals(openDeals)}, a month`} />
       <Kpi
         label="Proposals out"
         value={usd(proposalsOut.monthlyValue)}
         detail={`${proposalsOut.deals} ${deals(proposalsOut.deals)} with a Sent Proposal, a month`}
-        bar="bg-stage-proposal-sent"
       />
       <Kpi
         label="Won this month"
         value={usd(wonThisMonth.monthlyValue)}
         detail={`${wonThisMonth.deals} ${deals(wonThisMonth.deals)} won, a month`}
-        bar="bg-stage-won"
       />
       <Kpi
         label="Overdue Next steps"
         value={String(overdueNextSteps)}
         detail={overdueNextSteps ? "Overdue: needs action today" : "All on time"}
-        bar={overdueNextSteps ? "bg-destructive" : "bg-stage-new"}
         alert={overdueNextSteps > 0}
       />
     </dl>
   );
 }
 
-function Kpi({ label, value, detail, bar, alert = false }: { label: string; value: string; detail: string; bar: string; alert?: boolean }) {
+/** One figure in the strip. The cells share one box, split by hairlines. */
+function Kpi({ label, value, detail, alert = false }: { label: string; value: string; detail: string; alert?: boolean }) {
   return (
-    <div className={`min-w-0 rounded-xl border bg-card p-3 sm:p-4 ${alert ? "border-destructive/40" : "border-border"}`}>
-      <dt className="flex items-center gap-2 text-[13px] font-semibold text-muted-foreground">
-        <span className={`h-3 w-1 rounded-full ${bar}`} aria-hidden /> {label}
+    <div className="-mt-px -ml-px min-w-0 border-t border-l border-border p-3 sm:px-5 sm:py-4">
+      <dt className={`eyebrow flex items-center gap-1.5 ${alert ? "text-destructive" : ""}`}>
+        {alert && <span className="size-1.5 rounded-full bg-destructive" aria-hidden />}
+        {label}
       </dt>
-      <dd className={`mt-1 text-[26px] leading-tight font-bold wrap-anywhere tabular-nums ${alert ? "text-destructive" : ""}`}>{value}</dd>
-      <dd className={`text-[12px] ${alert ? "font-semibold text-destructive" : "text-muted-foreground"}`}>{detail}</dd>
+      <dd className={`mt-1.5 text-[24px] leading-tight font-semibold tracking-[-0.02em] wrap-anywhere tabular-nums sm:text-[28px] ${alert ? "text-destructive" : ""}`}>
+        {value}
+      </dd>
+      <dd className={`mt-0.5 text-[12px] ${alert ? "font-medium text-destructive" : "text-muted-foreground"}`}>{detail}</dd>
     </div>
   );
 }
@@ -242,14 +245,14 @@ async function DealSheet({ id, searchParams }: { id: string; searchParams: Searc
           </Link>
           <span aria-hidden>·</span> {deal.company.status} <span aria-hidden>·</span> {deal.kind}
         </p>
-        <SheetTitle className="text-[22px] leading-tight font-bold">{deal.title}</SheetTitle>
+        <SheetTitle className="text-[22px] leading-tight font-semibold tracking-[-0.02em]">{deal.title}</SheetTitle>
         <SheetDescription className="sr-only">
           Deal for {deal.company.name}, in {deal.stage}
         </SheetDescription>
         <div className="mt-1 flex flex-wrap items-start justify-between gap-3">
           <StageSelect deal={stagedDeal(deal)} />
           <div className="text-right">
-            <div className="text-[24px] leading-none font-bold tabular-nums">{usd(deal.monthlyValue)}</div>
+            <div className="text-[24px] leading-none font-semibold tracking-[-0.02em] tabular-nums">{usd(deal.monthlyValue)}</div>
             <div className="mt-1 text-[12px] text-muted-foreground">
               {deal.proposal ? `a month, Proposal v${deal.proposal.version}` : "a month, estimated"}
             </div>
@@ -310,7 +313,7 @@ function StageStepper({ stage: reached }: { stage: DealStage }) {
           return (
             <li key={stage} aria-current={isCurrent ? "step" : undefined}>
               <div className="h-1.5 rounded-full" style={{ background: done || isCurrent ? STAGE_COLOR[stage] : "var(--border)" }} />
-              <div className={`sr-only mt-1.5 items-center gap-1 text-[12px] sm:not-sr-only sm:mt-1.5 sm:flex ${isCurrent ? "font-bold" : done ? "font-medium" : "text-muted-foreground"}`}>
+              <div className={`sr-only mt-1.5 items-center gap-1 text-[12px] sm:not-sr-only sm:mt-1.5 sm:flex ${isCurrent ? "font-semibold" : done ? "font-medium" : "text-muted-foreground"}`}>
                 {done && <Check className="size-3.5 shrink-0 text-won" aria-label="done" />}
                 {stage}
               </div>
@@ -337,7 +340,7 @@ function LostBanner({ reason, on }: { reason: LostReason; on: string | null }) {
     <section aria-labelledby="lost-heading" className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4">
       <CircleX className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden />
       <div>
-        <h3 id="lost-heading" className="text-[15px] font-bold text-destructive">
+        <h3 id="lost-heading" className="text-[15px] font-semibold text-destructive">
           Lost: {reason}
         </h3>
         {on && <p className="text-[13px] text-muted-foreground">On {longDay(on)}. To reopen it, pick an open Stage.</p>}
@@ -428,7 +431,7 @@ function DealActivities({ deal }: { deal: DealDetail }) {
   return (
     <section aria-labelledby="deal-activity-heading">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 id="deal-activity-heading" className="flex items-center gap-1.5 text-[15px] font-bold">
+        <h3 id="deal-activity-heading" className="flex items-center gap-1.5 text-[15px] font-semibold">
           <MessageSquareText className="size-4" aria-hidden /> Activity ({deal.activities.length})
         </h3>
         <LogActivityButton

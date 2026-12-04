@@ -85,8 +85,9 @@ export function NewDealButton({ options, mine }: { options: DealFormOptions; min
   return (
     <FormDialog
       trigger={
-        <Button className="h-11 rounded-lg px-4 font-semibold hover:bg-primary-hover">
-          <Plus aria-hidden /> New Deal
+        <Button className="h-11 min-w-11 rounded-lg px-3 font-semibold hover:bg-primary-hover sm:px-4">
+          {/* On a phone it shares a row with the two switches, so the words are for screen readers only there. */}
+          <Plus aria-hidden /> <span className="sr-only sm:not-sr-only">New Deal</span>
         </Button>
       }
       title="New Deal"

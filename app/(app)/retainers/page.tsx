@@ -45,7 +45,7 @@ async function RetainersSection() {
           {active.length} active {active.length === 1 ? "Retainer" : "Retainers"}, {usd(monthly)} a month.{" "}
           {endingSoon.length} {endingSoon.length === 1 ? "ends" : "end"} within 60 days.
         </caption>
-        <thead className="text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">
+        <thead className="font-mono text-[11px] tracking-[0.06em] text-muted-foreground uppercase">
           <tr className="border-b border-border">
             <th scope="col" className="px-4 py-2.5 font-semibold">Company</th>
             <th scope="col" className="px-4 py-2.5 text-right font-semibold">Monthly fee</th>
@@ -61,8 +61,8 @@ async function RetainersSection() {
           {retainers.map((retainer) => (
             <tr key={retainer.id} className="border-b border-border transition-colors duration-150 last:border-0 hover:bg-tint-faint">
               <th scope="row" className="px-4 py-2 font-normal">
-                <Link href={`/companies/${retainer.company.id}`} className="block min-h-11 rounded-md py-1 hover:text-primary">
-                  <span className="block font-semibold text-primary">{retainer.company.name}</span>
+                <Link href={`/companies/${retainer.company.id}`} className="block min-h-11 rounded-md py-1">
+                  <span className="record-name block">{retainer.company.name}</span>
                   <span className="block text-[13px] text-muted-foreground">{retainer.deal.title}</span>
                 </Link>
               </th>
@@ -75,7 +75,7 @@ async function RetainersSection() {
               </td>
               <td className="px-4 py-2">
                 <span className="flex items-center gap-2">
-                  <span className="grid size-7 place-items-center rounded-full bg-muted text-[12px] font-bold" aria-hidden>
+                  <span className="grid size-7 place-items-center rounded-full bg-muted text-[12px] font-semibold" aria-hidden>
                     {retainer.owner.initials}
                   </span>
                   {fullName(retainer.owner)}

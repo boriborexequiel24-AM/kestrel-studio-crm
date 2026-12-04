@@ -24,12 +24,12 @@ export function StageList({ board, today, choice, openDealId }: { board: Pipelin
                 scroll={false}
                 aria-current={stage === shown ? "true" : undefined}
                 className={`flex h-11 items-center gap-1.5 rounded-lg border px-2 text-[13px] sm:gap-2 sm:px-3 sm:text-[14px] font-semibold transition-colors duration-150 ${
-                  stage === shown ? "border-primary bg-tint text-primary" : "border-border bg-card hover:border-primary/60"
+                  stage === shown ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:border-input"
                 }`}
               >
                 <StageDot stage={stage} />
                 {stage}
-                <span className="text-[13px] font-medium text-muted-foreground tabular-nums">
+                <span className={`font-mono text-[12px] tabular-nums ${stage === shown ? "text-background/70" : "text-muted-foreground"}`}>
                   {count}
                   <span className="sr-only"> {count === 1 ? "Deal" : "Deals"}</span>
                 </span>
@@ -39,9 +39,9 @@ export function StageList({ board, today, choice, openDealId }: { board: Pipelin
         </ul>
       </div>
       <section aria-labelledby="stage-list-heading" className="mt-4">
-        <h2 id="stage-list-heading" className="text-[15px] font-bold">
+        <h2 id="stage-list-heading" className="text-[15px] font-semibold">
           {shown}{" "}
-          <span className="ml-1 text-[13px] font-medium text-muted-foreground tabular-nums">{usd(total)} a month</span>
+          <span className="ml-1 font-mono text-[12px] font-normal text-muted-foreground tabular-nums">{usd(total)} a month</span>
         </h2>
         {deals.length ? (
           <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">

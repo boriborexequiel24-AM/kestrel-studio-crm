@@ -10,7 +10,7 @@ export function StartOverButton() {
   return (
     <ConfirmDialog
       trigger={
-        <button type="button" className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline">
+        <button type="button" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline">
           Start over
         </button>
       }

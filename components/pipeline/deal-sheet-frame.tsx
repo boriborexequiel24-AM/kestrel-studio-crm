@@ -14,7 +14,7 @@ export function DealSheetFrame({ closeHref, title, children }: { closeHref: stri
     <Sheet open onOpenChange={(open) => !open && router.push(closeHref, { scroll: false })}>
       <SheetContent side="right" className="gap-0 p-0 duration-200 desk:max-w-2xl">
         {/* On a phone the full header would fill the screen, so this bar stays instead, with Close on it. */}
-        <p className="shrink-0 truncate border-b border-border bg-card py-4.5 pr-14 pl-4 text-[15px] leading-6 font-bold sm:hidden" aria-hidden>
+        <p className="shrink-0 truncate border-b border-border bg-card py-4.5 pr-14 pl-4 text-[15px] leading-6 font-semibold sm:hidden" aria-hidden>
           {title}
         </p>
         {/* Above that the Deal's header sticks, and focus keeps clear of it. */}

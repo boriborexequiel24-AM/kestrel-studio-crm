@@ -22,7 +22,7 @@ export function SummaryCard({ id, companyId, companyName, summary, actions, head
   return (
     <section aria-labelledby={headingId} className="rounded-xl border border-primary/20 bg-tint p-5">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <Heading id={headingId} tabIndex={-1} className="flex min-w-0 items-center gap-1.5 text-[16px] font-bold">
+        <Heading id={headingId} tabIndex={-1} className="flex min-w-0 items-center gap-1.5 text-[16px] font-semibold">
           <Sparkles className="size-4 shrink-0 text-primary" aria-hidden />
           <span className="min-w-0">Summary of {companyName}</span>
         </Heading>

@@ -67,7 +67,7 @@ function ProposalDetails({ proposal }: { proposal: Proposal }) {
   return (
     <>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="text-[20px] font-bold tabular-nums">
+        <span className="text-[20px] font-semibold tabular-nums">
           {usd(proposal.monthlyTotal)} <span className="text-[12px] font-medium text-muted-foreground">a month</span>
         </span>
         <StatusPill status={proposal.status} />
