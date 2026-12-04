@@ -132,8 +132,13 @@
   #ai .kp { padding: 14px 16px; gap: 8px; }
   #ai .kp h4 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #ai .kp .muted-line, #ai .kp li:nth-child(3), #ai .kp .acts, #ai .kp .hint { display: none; }
-  #ai .kp .body { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  /* the draft drops its middle sentence instead of being cut mid-line */
+  #ai .kp .kp-long { display: none; }
+  #ai .kp .kp-short { display: inline; }
 }
+.kp .kp-short { display: none; }
+/* small phones wrap each line sooner, so the AI panels grow to keep every line whole */
+@media (max-width: 379px) { #ai .panel { --p-h: 210px; } }
 /* the second screen of the AI cards ends where its panels do, so the gap before the dark band matches the others */
 @media (min-width: 1024px) { #ai > .wrap > .grid:last-child { align-self: start; } }
 
@@ -417,7 +422,7 @@
               <div class="kp">
                 <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Draft follow-up</h4>
                 <span class="to">To <b>Etienne Broussard</b><span class="hint"> · Mention the case study</span></span>
-                <span class="body">Hi Etienne, did you get a chance to look at the proposal? The case study we talked about is attached. Happy to walk you through both on a call this week.</span>
+                <span class="body">Hi Etienne, did you get a chance to look at the proposal?<span class="kp-long"> The case study we talked about is attached.</span> Happy to walk you through <span class="kp-long">both</span><span class="kp-short">it</span> on a call this week.</span>
                 <span class="acts"><span class="b">Log as sent</span><span class="b b--quiet">Discard</span></span>
               </div>
             </div></div>
